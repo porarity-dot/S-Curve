@@ -2302,8 +2302,9 @@
     function triggerImportCSV() { document.getElementById("csv-file-input").click(); }
     function parseCSVRows(text) {
       text = text.replace(/^﻿/, "");
-      const firstLine = text.split(/\r?\n/, 1)[0] || "";
-      const delimiter = (firstLine.match(/;/g) || []).length > (firstLine.match(/,/g) || []).length ? ";" : ",";
+      // Pick the delimiter from the first lines (a title row alone may have none).
+      const sample = text.split(/\r?\n/, 10).join("\n");
+      const delimiter = (sample.match(/;/g) || []).length > (sample.match(/,/g) || []).length ? ";" : ",";
       const rows = []; let row = [], field = "", quoted = false;
       for (let i = 0; i < text.length; i++) {
         const ch = text[i];
@@ -2337,44 +2338,110 @@
       const check = parseDate(s);
       return check && check.getMonth() === m - 1 && check.getDate() === d ? s : "";
     }
+    // "1,234.50", "12.5%", "฿ 1,000" -> number (NaN when empty/not a number)
+    function csvNumber(value) {
+      const v = String(value || "").replace(/[,\s฿%]|บาท/g, "");
+      return v === "" ? NaN : parseFloat(v);
+    }
+    // Excel on Thai Windows often saves CSV as TIS-620 (windows-874) instead of UTF-8.
+    function decodeCSVBuffer(buffer) {
+      try { return new TextDecoder("utf-8", { fatal: true }).decode(buffer); }
+      catch (_) {
+        try { return new TextDecoder("windows-874").decode(buffer); }
+        catch (__) { return new TextDecoder("utf-8").decode(buffer); }
+      }
+    }
+    const CSV_COLUMN_ALIASES = {
+      id: ["id", "ลำดับ", "ลำดับที่", "no", "no.", "wbs", "item"],
+      category: ["หมวดหมู่", "หมวด", "category", "phase"],
+      name: ["ชื่องาน", "รายการงาน", "รายการ", "งาน", "taskname", "task", "name", "description", "activity"],
+      assignedTo: ["ผู้รับผิดชอบ", "assignedto", "assignee", "owner"],
+      plannedStart: ["วันที่เริ่มตามแผน", "plannedstart", "เริ่ม(วันที่)", "วันที่เริ่ม", "เริ่ม", "start", "startdate"],
+      plannedEnd: ["วันที่สิ้นสุดตามแผน", "plannedend", "เสร็จ(วันที่)", "สิ้นสุด(วันที่)", "วันที่เสร็จ", "วันที่สิ้นสุด", "เสร็จ", "สิ้นสุด", "end", "enddate", "finish"],
+      duration: ["ระยะเวลา(วัน)", "ระยะเวลา", "duration"],
+      actualStart: ["วันที่เริ่มจริง", "actualstart"],
+      actualEnd: ["วันที่สิ้นสุดจริง", "actualend"],
+      progress: ["ความคืบหน้า(%)", "ความคืบหน้า", "progress", "actualprogress", "%complete"],
+      weight: ["น้ำหนัก(%)", "น้ำหนัก", "weight", "ค่างาน(%)", "ค่างาน", "weight(%)"],
+      value: ["มูลค่างาน(บาท)", "มูลค่างาน", "taskvalue", "value"],
+      notes: ["หมายเหตุ", "notes", "note", "remark", "remarks"],
+      status: ["สถานะ", "status"]
+    };
+    const normalizeCSVHeader = value => String(value || "").trim().toLowerCase().replace(/\s+/g, "");
+    function mapCSVColumns(headerRow) {
+      const headers = headerRow.map(normalizeCSVHeader);
+      const columns = {};
+      Object.keys(CSV_COLUMN_ALIASES).forEach(key => {
+        const aliases = CSV_COLUMN_ALIASES[key];
+        let best = -1;
+        aliases.some(alias => (best = headers.indexOf(alias)) >= 0);
+        columns[key] = best;
+      });
+      // A BOQ-style money column, e.g. "BOQ รวมเผื่อ 10% และ VAT 7% (บาท)". Prefer the all-in one over "ไม่รวม…/excl.".
+      if (columns.value < 0) {
+        const money = headers.map((h, i) => ({ h, i })).filter(({ h, i }) => /บาท|baht|boq|มูลค่า|cost|amount/.test(h) && !Object.values(columns).includes(i));
+        const allIn = money.filter(({ h }) => !/ไม่รวม|excl|before|ก่อน/.test(h));
+        const pick = allIn.length ? allIn[allIn.length - 1] : money[money.length - 1];
+        if (pick) columns.value = pick.i;
+      }
+      return columns;
+    }
     function importTasksCSV(e) {
       const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = event => {
         try {
-          const rows = parseCSVRows(event.target.result);
+          const rows = parseCSVRows(decodeCSVBuffer(event.target.result));
           if (rows.length < 2) throw new Error("CSV ไม่มีข้อมูลรายการงาน");
-          const headers = rows[0].map(value => value.trim().toLowerCase());
-          const findColumn = (...aliases) => headers.findIndex(header => aliases.includes(header));
-          const columns = {
-            id: findColumn("id"), category: findColumn("หมวดหมู่", "category"), name: findColumn("ชื่องาน", "รายการงาน", "task name", "name"),
-            assignedTo: findColumn("ผู้รับผิดชอบ", "assigned to", "assignee"), plannedStart: findColumn("วันที่เริ่มตามแผน", "planned start"), plannedEnd: findColumn("วันที่สิ้นสุดตามแผน", "planned end"),
-            duration: findColumn("ระยะเวลา(วัน)", "ระยะเวลา (วัน)", "duration"), actualStart: findColumn("วันที่เริ่มจริง", "actual start"), actualEnd: findColumn("วันที่สิ้นสุดจริง", "actual end"),
-            progress: findColumn("ความคืบหน้า(%)", "ความคืบหน้า (%)", "progress", "actual progress"), weight: findColumn("น้ำหนัก(%)", "น้ำหนัก (%)", "weight"), value: findColumn("มูลค่างาน(บาท)", "มูลค่างาน (บาท)", "task value", "value"), notes: findColumn("หมายเหตุ", "notes")
-          };
-          if (columns.name < 0 || columns.plannedStart < 0 || columns.plannedEnd < 0) throw new Error("ต้องมีคอลัมน์ ชื่องาน, วันที่เริ่มตามแผน และวันที่สิ้นสุดตามแผน");
+          // The header may sit below a title / budget block, so look for it in the first rows.
+          let headerIndex = -1, columns = null;
+          for (let r = 0; r < Math.min(rows.length, 30); r++) {
+            const c = mapCSVColumns(rows[r]);
+            if (c.name >= 0 && c.plannedStart >= 0 && c.plannedEnd >= 0) { headerIndex = r; columns = c; break; }
+          }
+          if (!columns) throw new Error("ไม่พบแถวหัวตาราง — ต้องมีคอลัมน์ ชื่องาน (หรือ รายการ), วันที่เริ่ม และวันที่สิ้นสุด");
           const read = (row, column) => column < 0 ? "" : (row[column] || "").trim();
-          const imported = []; let skipped = 0;
-          rows.slice(1).forEach((row, index) => {
-            const name = read(row, columns.name), plannedStart = csvDateValue(read(row, columns.plannedStart)), plannedEnd = csvDateValue(read(row, columns.plannedEnd));
+          const body = rows.slice(headerIndex + 1);
+          // WBS numbering (1, 1.1, 1.2 …): a row that has children becomes the category of its children,
+          // not a task, so its weight/value is not counted twice.
+          const ids = columns.id >= 0 ? body.map(row => read(row, columns.id)) : [];
+          const usesIds = ids.filter(Boolean).length >= Math.max(2, body.length / 2);
+          const parentIds = new Set(usesIds ? ids.filter(id => id && ids.some(other => other !== id && other.startsWith(id + "."))) : []);
+          const groupNames = {};
+          const isTotalRow = name => /^(รวม|ยอดรวม|ภาษีมูลค่าเพิ่ม|สำรองเผื่อ|แผนความก้าวหน้า|total|sub-?total|grand total|vat|contingency)/i.test(name);
+          const imported = []; let skipped = 0, groups = 0, summaries = 0;
+          body.forEach((row, index) => {
+            const rowId = read(row, columns.id), name = read(row, columns.name);
+            if (usesIds && parentIds.has(rowId)) { groupNames[rowId] = name ? `${rowId} ${name}` : rowId; groups++; return; }
+            if ((usesIds && !rowId) || (!rowId && isTotalRow(name))) { summaries++; return; }
+            const plannedStart = csvDateValue(read(row, columns.plannedStart)), plannedEnd = csvDateValue(read(row, columns.plannedEnd));
             if (!name || !plannedStart || !plannedEnd || plannedEnd < plannedStart) { skipped++; return; }
-            const weightValue = parseFloat(read(row, columns.weight));
-            const valueText = read(row, columns.value).replace(/,/g, ""), valueNumber = parseFloat(valueText);
-            const progressValue = parseFloat(read(row, columns.progress));
+            let category = read(row, columns.category);
+            if (!category && usesIds) {
+              const parts = rowId.split(".");
+              for (let n = parts.length - 1; n > 0 && !category; n--) category = groupNames[parts.slice(0, n).join(".")] || "";
+            }
+            const weightValue = csvNumber(read(row, columns.weight));
+            const valueNumber = csvNumber(read(row, columns.value));
+            const progressValue = csvNumber(read(row, columns.progress));
+            const notes = [read(row, columns.notes), read(row, columns.status)].filter(Boolean).join(" · ");
             imported.push({
-              id: read(row, columns.id) || `CSV${Date.now()}${index}`,
-              category: read(row, columns.category) || "General", name,
+              id: rowId || `CSV${Date.now()}${index}`,
+              category: category || "General", name,
               assignedTo: read(row, columns.assignedTo), plannedStart, plannedEnd,
               actualStart: csvDateValue(read(row, columns.actualStart)), actualEnd: csvDateValue(read(row, columns.actualEnd)),
               progress: Number.isFinite(progressValue) ? clampPct(progressValue) : 0,
               weight: Number.isFinite(weightValue) ? Math.max(0, weightValue) : 0,
-              value: valueText === "" || !Number.isFinite(valueNumber) ? null : Math.max(0, valueNumber),
-              notes: read(row, columns.notes)
+              value: Number.isFinite(valueNumber) ? Math.max(0, valueNumber) : null,
+              notes
             });
           });
-          if (imported.length === 0) throw new Error("ไม่พบแถวงานที่มีข้อมูลครบถ้วน");
-          const skippedMessage = skipped ? ` (ข้าม ${skipped} แถวที่ข้อมูลไม่ครบ/วันที่ผิด)` : "";
-          if (!confirm(`นำเข้า ${imported.length} รายการ${skippedMessage} และแทนที่รายการงานปัจจุบันหรือไม่?`)) return;
+          if (imported.length === 0) throw new Error("ไม่พบแถวงานที่มีข้อมูลครบถ้วน (ต้องมีชื่องาน วันที่เริ่ม และวันที่สิ้นสุดแบบ YYYY-MM-DD หรือ D/M/YYYY)");
+          const notes = [];
+          if (groups) notes.push(`${groups} หมวดงานหลัก`);
+          if (summaries) notes.push(`ข้าม ${summaries} แถวสรุป/ยอดรวม`);
+          if (skipped) notes.push(`ข้าม ${skipped} แถวที่ข้อมูลไม่ครบ/วันที่ผิด`);
+          if (!confirm(`นำเข้า ${imported.length} รายการ${notes.length ? ` (${notes.join(", ")})` : ""} และแทนที่รายการงานปัจจุบันหรือไม่?`)) return;
           // If the CSV has weights, switch to manual mode so they are not overwritten.
           const hasWeights = columns.weight >= 0 && imported.some(t => t.weight > 0);
           applyData({ project: Object.assign({}, state.project, hasWeights ? { weightMode: "manual" } : {}), tasks: imported, categories: [...state.categories, ...imported.map(t => t.category)], dailyLogs: state.dailyLogs });
@@ -2384,7 +2451,7 @@
         finally { e.target.value = ""; }
       };
       reader.onerror = () => { alert("อ่านไฟล์ CSV ไม่สำเร็จ"); e.target.value = ""; };
-      reader.readAsText(file, "UTF-8");
+      reader.readAsArrayBuffer(file);
     }
     function exportToCSV() {
       const csvEscape = value => `"${String(value ?? "").replace(/"/g, '""')}"`;
