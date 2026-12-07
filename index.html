@@ -426,6 +426,10 @@
       .header-right .btn-primary { padding: 9px 12px; }
       .tab-btn { padding: 0 11px; }
     }
+    @media (min-width: 1181px) and (max-width: 1360px) {
+      .tab-btn { padding: 0 7px; font-size: 0.86rem; }
+      .tab-btn::after { left: 7px; right: 7px; }
+    }
     #update-changed-count { margin-right: auto; font-size: 0.84rem; color: var(--text-muted); }
     @media (max-width: 640px) {
       .upd-top { grid-template-columns: 1fr; }
@@ -480,6 +484,158 @@
       .status-date-badge label { display: none; }
       .perf-box { border-left: none; padding: 10px 0; }
     }
+
+    /* =========================================================
+       MASTER PLAN & EXECUTIVE DASHBOARD (one-page poster views)
+       ========================================================= */
+    .mp-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .mp-seg { display: inline-flex; padding: 3px; border-radius: var(--radius-pill); background: var(--bg-subtle); border: 1px solid var(--border-color); }
+    .mp-seg button { font-family: inherit; font-size: 0.84rem; border: 0; background: transparent; color: var(--text-muted); padding: 7px 16px; border-radius: var(--radius-pill); cursor: pointer; white-space: nowrap; }
+    .mp-seg button.on { background: var(--bg-card); color: var(--text-main); font-weight: 600; box-shadow: var(--shadow-sm); }
+    .mp-toolbar .grow { flex: 1; }
+    .mp-toolbar select { width: auto; padding: 6px 10px; font-size: 0.8rem; }
+    .mp-view { display: none; }
+    .mp-view.on { display: block; }
+    .mp-poster { --mp-ink: #1f2933; --mp-gold: #c9a15b; --mp-cream: #f6f1e7; --mp-line: #e6dfd2; --mp-left: 470px;
+      background: var(--mp-cream); color: #2b333d; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 14px; font-size: 13px; }
+    [data-theme="dark"] .mp-poster { --mp-cream: #1a1f25; --mp-line: #303842; color: #e4e7eb; }
+    .mp-card { background: var(--bg-card); border: 1px solid var(--mp-line); border-radius: 10px; }
+    /* header */
+    .mp-head { background: var(--mp-ink); color: #fff; border-radius: 12px; padding: 18px 22px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 24px; align-items: center; border-bottom: 4px solid var(--mp-gold); }
+    .mp-eyebrow { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--mp-gold); font-weight: 600; }
+    .mp-title { font-size: clamp(1.3rem, 2.6vw, 2rem); font-weight: 700; line-height: 1.2; margin: 4px 0 12px; overflow-wrap: anywhere; }
+    .mp-sub { font-size: 0.82rem; color: #c9d0d8; margin-top: -6px; }
+    .mp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mp-chip { font-size: 0.76rem; padding: 4px 12px; border-radius: var(--radius-pill); border: 1px solid #5a6672; color: #e9edf1; }
+    .mp-chip.gold { background: var(--mp-gold); border-color: var(--mp-gold); color: #1f2933; font-weight: 600; }
+    .mp-tiles { display: grid; grid-template-columns: repeat(3, minmax(130px, 1fr)); gap: 10px; }
+    .mp-tile { border: 1px solid #46525e; border-radius: 10px; padding: 10px 14px; text-align: center; background: #26313b; }
+    .mp-tile .l { font-size: 0.72rem; color: #c9d0d8; }
+    .mp-tile .v { font-size: 1.5rem; font-weight: 700; line-height: 1.25; }
+    .mp-tile .s { font-size: 0.7rem; color: #aab4be; }
+    .mp-tile.gold { background: var(--mp-gold); border-color: var(--mp-gold); color: #1f2933; }
+    .mp-tile.gold .l, .mp-tile.gold .s { color: #3a3226; font-weight: 600; letter-spacing: .5px; }
+    /* milestones */
+    .mp-miles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    .mp-mile { padding: 10px 14px; border-left: 4px solid var(--mc, #5b6b7b); }
+    .mp-mile .n { font-size: 0.76rem; color: var(--text-muted); }
+    .mp-mile .d { font-size: 1.15rem; font-weight: 700; margin: 2px 0; }
+    .mp-mile .t { font-size: 0.72rem; color: var(--text-muted); }
+    .mp-mile.done .d::after { content: " ✓"; color: var(--success); font-size: .9rem; }
+    /* plan grid */
+    .mp-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; }
+    .mp-plan { min-width: 980px; overflow: hidden; }
+    .mp-row { display: grid; grid-template-columns: var(--mp-left) minmax(0, 1fr); border-bottom: 1px solid var(--mp-line); min-height: 38px; }
+    .mp-row:last-child { border-bottom: 0; }
+    .mp-left { display: grid; grid-template-columns: 14px 50px minmax(0, 1fr) 108px; gap: 8px; align-items: center; padding: 4px 12px; border-right: 1px solid var(--mp-line); position: sticky; left: 0; background: var(--bg-card); z-index: 3; }
+    .mp-row:nth-child(even) .mp-left, .mp-row:nth-child(even) .mp-tl { background: color-mix(in srgb, var(--mp-cream) 45%, var(--bg-card)); }
+    .mp-dot { width: 8px; height: 8px; border-radius: 50%; background: #b9c0c7; }
+    .mp-dot.crit { background: #d9534f; }
+    .mp-code { font-size: 0.7rem; font-weight: 600; padding: 2px 6px; border-radius: 4px; background: var(--bg-subtle); color: var(--text-muted); text-align: center; border: 1px solid var(--border-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mp-name { font-weight: 500; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .mp-name.sub { font-weight: 400; padding-left: 10px; color: var(--text-muted); }
+    .mp-dur { text-align: center; line-height: 1.2; }
+    .mp-dur b { display: block; font-size: 0.86rem; }
+    .mp-dur small { font-size: 0.66rem; color: var(--text-muted); white-space: nowrap; }
+    .mp-tl { position: relative; }
+    .mp-head-row { background: color-mix(in srgb, var(--mp-cream) 70%, var(--bg-card)); font-weight: 600; min-height: 34px; }
+    .mp-head-row .mp-left { display: flex; justify-content: space-between; background: inherit; }
+    .mp-month { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; font-size: 0.74rem; border-left: 1px solid var(--mp-line); white-space: nowrap; overflow: hidden; }
+    .mp-month.open { background: var(--mp-gold); color: #1f2933; }
+    .mp-bar { position: absolute; top: 50%; height: 20px; transform: translateY(-50%); border-radius: 4px; background: var(--bc); color: #fff; font-size: 0.7rem; font-weight: 600; display: flex; align-items: center; justify-content: center; overflow: hidden; min-width: 4px; z-index: 2; cursor: default; }
+    .mp-bar > i { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(0,0,0,.28); }
+    .mp-bar > span { position: relative; white-space: nowrap; padding: 0 4px; text-shadow: 0 1px 1px rgba(0,0,0,.25); }
+    .mp-blabel { position: absolute; top: 50%; transform: translateY(-50%); font-size: 0.7rem; color: var(--text-muted); white-space: nowrap; z-index: 2; }
+    .mp-overlay { position: absolute; top: 0; bottom: 0; left: var(--mp-left); right: 0; pointer-events: none; z-index: 1; }
+    .mp-period { position: absolute; top: 0; bottom: 0; background: rgba(62, 119, 163, 0.07); }
+    .mp-period span { position: absolute; top: 4px; left: 50%; transform: translateX(-50%); font-size: 0.66rem; color: #3e77a3; background: var(--bg-card); border: 1px solid #b9cfe0; border-radius: 999px; padding: 1px 10px; white-space: nowrap; }
+    .mp-vline { position: absolute; top: 0; bottom: 0; border-left: 1.5px dashed var(--vc, #9aa1a9); }
+    .mp-vline span { position: absolute; bottom: 3px; left: 4px; font-size: 0.64rem; font-weight: 600; color: #fff; background: var(--vc, #9aa1a9); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+    .mp-vline.status { --vc: #d9534f; }
+    .mp-vline.open { --vc: #b8892f; border-left-style: solid; }
+    .mp-vline.flip span { left: auto; right: 4px; }
+    .mp-plan-wrap { position: relative; }
+    /* s-curve block */
+    .mp-curve { display: grid; grid-template-columns: var(--mp-left) minmax(0, 1fr); border-top: 1px solid var(--mp-line); }
+    .mp-curve-txt { padding: 14px 16px; border-right: 1px solid var(--mp-line); position: sticky; left: 0; background: var(--bg-card); z-index: 3; display: flex; flex-direction: column; gap: 8px; }
+    .mp-curve-txt h3 { font-size: 1rem; font-weight: 700; }
+    .mp-curve-txt p { font-size: 0.76rem; color: var(--text-muted); line-height: 1.5; }
+    .mp-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.74rem; }
+    .mp-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .mp-legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; background: var(--lc); }
+    .mp-legend i.box { height: 10px; width: 12px; }
+    .mp-legend i.dot { width: 8px; height: 8px; border-radius: 50%; }
+    .mp-callout { font-size: 0.74rem; background: color-mix(in srgb, var(--mp-gold) 16%, transparent); border-radius: 6px; padding: 6px 10px; font-weight: 500; }
+    .mp-svg { display: block; width: 100%; }
+    .mp-svg text { font-family: var(--font-family); }
+    /* note cards */
+    .mp-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .mp-note { padding: 14px 16px; }
+    .mp-note h4 { font-size: 0.92rem; font-weight: 700; display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--mp-line); }
+    .mp-note h4 small { font-size: 0.68rem; font-weight: 600; color: #a0623f; background: #f7e6da; border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+    .mp-note ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .mp-note li { font-size: 0.78rem; line-height: 1.45; padding-left: 14px; position: relative; }
+    .mp-note li::before { content: ""; position: absolute; left: 0; top: 6px; width: 7px; height: 7px; background: var(--mp-gold); border-radius: 1px; }
+    .mp-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 0.68rem; color: var(--text-muted); padding: 0 4px; }
+    .mp-foot b { color: var(--text-main); letter-spacing: .5px; }
+    .mp-empty { padding: 40px; text-align: center; color: var(--text-muted); }
+    /* executive dashboard */
+    .ex-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .ex-kpi { padding: 12px 16px; border-top: 3px solid var(--mp-gold); }
+    .ex-kpi .l { font-size: 0.76rem; color: var(--text-muted); }
+    .ex-kpi .v { font-size: 1.45rem; font-weight: 700; margin: 4px 0; overflow-wrap: anywhere; }
+    .ex-kpi .s { font-size: 0.7rem; color: var(--text-muted); }
+    .ex-grid { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(0, 2.4fr); gap: 12px; align-items: start; }
+    .ex-grid > *, .ex-charts > * { min-width: 0; }
+    .ex-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    .ex-table th { background: var(--mp-ink); color: #fff; font-weight: 600; padding: 8px 10px; text-align: left; white-space: nowrap; }
+    .ex-table td { padding: 6px 10px; border-bottom: 1px solid var(--mp-line); }
+    .ex-table td.num, .ex-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .ex-table tr.tot td { font-weight: 700; background: color-mix(in srgb, var(--mp-cream) 70%, var(--bg-card)); }
+    .ex-table input { width: 100%; min-width: 70px; font-family: inherit; font-size: 0.8rem; font-weight: 600; text-align: right; padding: 4px 8px; border-radius: 4px; border: 1px solid #ead9a8; background: #fdf6e3; color: #2b333d; }
+    .ex-table input[type=date] { text-align: left; }
+    .ex-table .unit { font-size: 0.7rem; color: var(--text-muted); font-style: italic; white-space: nowrap; }
+    .ex-table .inst { display: inline-flex; align-items: center; gap: 4px; }
+    .ex-table .inst input { width: 48px; min-width: 0; text-align: center; }
+    .ex-note { font-size: 0.74rem; padding: 8px 12px; background: #fdf3dc; color: #7a5a17; border-top: 1px solid #ead9a8; text-align: center; }
+    .ex-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .ex-chart { padding: 12px 14px; }
+    .ex-chart h3 { font-size: 0.95rem; font-weight: 700; text-align: center; margin-bottom: 4px; }
+    .ex-chart .mp-legend { justify-content: center; margin-top: 4px; }
+    .ex-chart.wide { grid-column: 1 / -1; }
+    .ex-cash-cap { font-size: 0.72rem; color: var(--text-muted); text-align: left; margin: 6px 0 0 4px; }
+    .ex-tablewrap { overflow-x: auto; }
+    @media (max-width: 1180px) {
+      .mp-head { grid-template-columns: 1fr; }
+      .ex-grid { grid-template-columns: 1fr; }
+      .ex-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 768px) {
+      .mp-poster { padding: 10px; border-radius: 0; margin: 0 -16px; --mp-left: 196px; }
+      .mp-curve-txt p, .mp-callout { display: none; }
+      .mp-curve-txt h3 { font-size: .88rem; }
+      .mp-left { grid-template-columns: 8px minmax(0, 1fr) 50px; gap: 6px; padding: 4px 8px; }
+      .mp-left .mp-code { display: none; }
+      .mp-head-row .mp-left { display: flex; }
+      .mp-dur small { display: none; }
+      .mp-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+      .mp-tile { padding: 8px 6px; }
+      .mp-tile .v { font-size: 1.05rem; }
+      .mp-plan { min-width: 860px; }
+      .ex-charts { grid-template-columns: 1fr; }
+      .ex-kpis { grid-template-columns: 1fr 1fr; }
+      .ex-kpi .v { font-size: 1.1rem; }
+    }
+    @media print {
+      @page { size: A3 landscape; margin: 8mm; }
+      body[data-tab="tab-master"] .backup-banner, body[data-tab="tab-master"] .mp-toolbar { display: none !important; }
+      body[data-tab="tab-master"] .tab-content:not(#tab-master) { display: none !important; }
+      body[data-tab="tab-master"] main.page { padding: 0 !important; }
+      .mp-poster { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .mp-scroll { overflow: visible; }
+      .mp-plan { min-width: 0; }
+      .mp-view:not(.on) { display: none !important; }
+    }
   </style>
 </head>
 <body data-theme="light" data-tab="tab-scurve">
@@ -503,6 +659,7 @@
           <button class="tab-btn" onclick="switchTab('tab-gantt')">แผนภูมิแกนต์</button>
           <button class="tab-btn" onclick="switchTab('tab-tasks')">รายการงาน <span class="tab-count" id="tab-task-count">0</span></button>
           <button class="tab-btn" onclick="switchTab('tab-manpower')">บันทึกหน้างาน</button>
+          <button class="tab-btn" onclick="switchTab('tab-master')">Master Plan</button>
         </nav>
 
         <div class="header-right">
@@ -747,6 +904,27 @@
         </div>
       </div>
     </section>
+    <!-- TAB 5: MASTER PLAN & EXECUTIVE DASHBOARD (one-page summaries) -->
+    <section id="tab-master" class="tab-content">
+      <div class="mp-toolbar">
+        <div class="mp-seg" role="tablist">
+          <button id="mp-seg-plan" class="on" onclick="setMasterView('plan')">แผนงานหลัก (Master Plan)</button>
+          <button id="mp-seg-exec" onclick="setMasterView('exec')">แดชบอร์ดผู้บริหาร</button>
+        </div>
+        <span class="grow"></span>
+        <label style="font-size:.8rem;color:var(--text-muted);" for="mp-group-mode">แสดงแถว</label>
+        <select id="mp-group-mode" class="form-control" onchange="setMasterGroupMode(this.value)">
+          <option value="auto">อัตโนมัติ</option>
+          <option value="category">ตามหมวดงาน</option>
+          <option value="task">ทุกรายการงาน</option>
+        </select>
+        <button class="btn btn-secondary btn-sm" onclick="openBoardModal()">แก้ไขข้อมูลหน้านี้</button>
+        <button class="btn btn-primary btn-sm" onclick="printMasterPlan()">พิมพ์ / PDF</button>
+      </div>
+      <div id="mp-view-plan" class="mp-view on"><div class="mp-poster" id="mp-plan-poster"></div></div>
+      <div id="mp-view-exec" class="mp-view"><div class="mp-poster" id="mp-exec-poster"></div></div>
+    </section>
+
   </main>
 
   <!-- MODAL: ADD / EDIT TASK -->
@@ -769,6 +947,7 @@
           <div class="form-group"><label>น้ำหนักงาน (% Weight)</label><input type="number" id="modal-task-weight" class="form-control" step="0.1" min="0" placeholder="คำนวณอัตโนมัติหากเว้นว่าง"><div class="form-hint" id="modal-task-weight-hint"></div></div>
         </div>
         <div class="form-group"><label>มูลค่างาน (บาท)</label><input type="number" id="modal-task-value" class="form-control" min="0" step="0.01" placeholder="เว้นว่างเพื่อแบ่งตามน้ำหนัก"></div>
+        <div class="form-group"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="modal-task-critical"> งานในเส้นทางวิกฤต (Critical Path) — แสดงจุดสีแดงในหน้ามาสเตอร์แพลน</label></div>
         <hr style="border:0; border-top:1px solid var(--border-color); margin: 16px 0;">
         <div style="font-weight:600; font-size:0.9rem; margin-bottom:12px; color:var(--primary);">ผลการดำเนินงานจริง (Actual Performance)</div>
         <div class="form-row">
@@ -889,6 +1068,31 @@
     </div>
   </div>
 
+  <!-- MODAL: MASTER PLAN / DASHBOARD SETTINGS -->
+  <div class="modal-overlay" id="board-modal">
+    <div class="modal-card" style="max-width:720px;">
+      <div class="modal-header"><h3>ข้อมูลหน้า Master Plan & แดชบอร์ด</h3><button class="btn-icon btn-sm" onclick="closeBoardModal()" aria-label="ปิด">✕</button></div>
+      <div class="modal-body">
+        <div class="form-group"><label for="bd-eyebrow">หัวเรื่องเล็กด้านบน</label><input type="text" id="bd-eyebrow" class="form-control" placeholder="เช่น FAST-TRACK CONSTRUCTION MASTER PLAN • KHON KAEN"></div>
+        <div class="form-group"><label for="bd-tags">ป้ายสรุปโครงการ (คั่นด้วยเครื่องหมาย ,) — ป้ายแรกเป็นสีทอง</label><input type="text" id="bd-tags" class="form-control" placeholder="เช่น ใบอนุญาตพร้อม, โครงสร้าง Post-Tension, 6 ชั้น • 32 ห้อง"></div>
+        <div class="form-row">
+          <div class="form-group"><label for="bd-opening">วันเป้าหมายเปิดใช้งาน / ส่งมอบ</label><input type="date" id="bd-opening" class="form-control"><div class="form-hint">ใช้คำนวณช่วงเผื่อ (Buffer) หลังงานเสร็จ</div></div>
+          <div class="form-group"><label for="bd-opening-label">ชื่อเป้าหมาย</label><input type="text" id="bd-opening-label" class="form-control" placeholder="GRAND OPENING"></div>
+        </div>
+        <div class="form-group"><label for="bd-milestones">หมุดหมายสำคัญ (บรรทัดละ 1 รายการ: วันที่ | ชื่อ | คำอธิบาย)</label>
+          <textarea id="bd-milestones" class="form-control" rows="5" placeholder="2027-04-18 | ปิดโครงสร้าง (Topping Out) | จบโครงสร้างก่อนหน้าฝน"></textarea>
+          <div class="form-hint">เว้นว่างไว้เพื่อใช้วันจบของแต่ละหมวดงานโดยอัตโนมัติ · วันที่ใส่ได้ทั้ง 2027-04-18 หรือ 18/4/2570</div></div>
+        <div class="form-group"><label for="bd-periods">ช่วงเวลาที่ต้องระวัง (แรเงาบนแผน: เริ่ม | สิ้นสุด | ชื่อ)</label>
+          <textarea id="bd-periods" class="form-control" rows="2" placeholder="2027-05-01 | 2027-10-31 | ฤดูฝน"></textarea></div>
+        <div class="form-group"><label for="bd-notes">การ์ดหมายเหตุด้านล่าง (เว้นบรรทัดว่างคั่นแต่ละการ์ด · บรรทัดแรก = หัวข้อ | ป้าย · บรรทัดถัดไป = รายการย่อย)</label>
+          <textarea id="bd-notes" class="form-control" rows="6" placeholder="กำหนดสั่งซื้อวัสดุสำคัญ | Long-Lead&#10;ภายใน ม.ค. 70 สั่งผลิตลิฟต์&#10;ภายใน มี.ค. 70 สั่งแผง Facade"></textarea></div>
+        <div class="form-group"><label for="bd-footer">หมายเหตุท้ายหน้า</label><input type="text" id="bd-footer" class="form-control"></div>
+        <div class="form-hint">งานที่เป็นเส้นทางวิกฤต (Critical Path) ติ๊กได้ในหน้าแก้ไขรายการงาน · งบประมาณแต่ละหมวดมาจาก "มูลค่างาน" ของงานในหมวดนั้น</div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-secondary" onclick="closeBoardModal()">ยกเลิก</button><button class="btn btn-primary" onclick="saveBoardModal()">บันทึก</button></div>
+    </div>
+  </div>
+
   <footer class="site-footer"><div class="container"><span>S-Curve Project Planner · Science and Technology Park, Chiang Mai University</span><span>ข้อมูลบันทึกไว้ในเบราว์เซอร์นี้ — ส่งออก JSON เพื่อสำรองข้อมูล</span></div></footer>
 
   <!-- Toast Notification -->
@@ -958,6 +1162,7 @@
         progress: clampPct(t.progress),
         weight: Math.max(0, parseFloat(t.weight) || 0),
         value,
+        critical: t.critical === true || t.critical === "true" || t.critical === 1,
         notes: String(t.notes || "")
       };
     }
@@ -2142,6 +2347,7 @@
         set("modal-task-weight", hasValue(task.weight) ? task.weight : ""); set("modal-task-value", task.value ?? "");
         set("modal-task-astart", task.actualStart || ""); set("modal-task-aend", task.actualEnd || "");
         set("modal-task-progress", task.progress); document.getElementById("modal-task-progress-val").innerText = task.progress; set("modal-task-notes", task.notes || "");
+        document.getElementById("modal-task-critical").checked = !!task.critical;
         btnDel.style.display = "inline-flex";
         renderTaskHistory(task);
       } else {
@@ -2151,6 +2357,7 @@
         set("modal-task-pstart", formatDate(start)); set("modal-task-pend", formatDate(addDays(start, 6)));
         set("modal-task-weight", ""); set("modal-task-value", ""); set("modal-task-astart", ""); set("modal-task-aend", "");
         set("modal-task-progress", 0); document.getElementById("modal-task-progress-val").innerText = "0"; set("modal-task-notes", "");
+        document.getElementById("modal-task-critical").checked = false;
         calculateModalDuration();
         btnDel.style.display = "none";
         document.getElementById("modal-task-history-wrap").style.display = "none";
@@ -2191,7 +2398,8 @@
           weight = parseFloat(((duration / totalDur) * 100).toFixed(2));
         }
       }
-      const data = { name, category, assignedTo, plannedStart, plannedEnd, duration, value, actualStart, actualEnd, notes };
+      const critical = document.getElementById("modal-task-critical").checked;
+      const data = { name, category, assignedTo, plannedStart, plannedEnd, duration, value, actualStart, actualEnd, notes, critical };
       if (weight !== undefined) data.weight = weight;
       let task;
       if (id) { task = state.tasks.find(t => t.id === id); if (task) Object.assign(task, data); }
@@ -2240,12 +2448,14 @@
       if (state.activeTab === "tab-scurve") { drawSCurveCanvas(tl); renderVarianceAnalysis(tl); }
       else if (state.activeTab === "tab-gantt") renderGantt();
       else if (state.activeTab === "tab-manpower") { drawManpowerCanvas(); renderDailyLogs(); }
+      else if (state.activeTab === "tab-master") renderMaster();
     }
     function refreshAll() {
       document.getElementById("task-search-input").value = state.taskFilters.search;
       document.getElementById("task-status-filter").value = state.taskFilters.status;
       renderTasks(); renderDailyLogs(); renderCharts();
       if (state.activeTab === "tab-gantt") renderGantt();
+      if (state.activeTab === "tab-master") renderMaster();
     }
     let ganttScrolledOnce = false;
     function switchTab(id) {
@@ -2260,6 +2470,7 @@
         else if (id === "tab-gantt") { renderGantt(); if (!ganttScrolledOnce) { ganttScrolledOnce = true; scrollGanttToToday(false); } }
         else if (id === "tab-tasks") renderTasks();
         else if (id === "tab-manpower") { drawManpowerCanvas(); renderDailyLogs(); }
+        else if (id === "tab-master") renderMaster();
       });
     }
     function applyTheme(theme) {
@@ -2596,7 +2807,7 @@
       setupGanttAutoFit();
       setupCanvasHover();
       setupGanttHScroll();
-      const modalIds = ["task-modal", "category-manager-modal", "project-modal", "daily-log-modal", "update-modal"];
+      const modalIds = ["task-modal", "category-manager-modal", "project-modal", "daily-log-modal", "update-modal", "board-modal"];
       // Close a modal by clicking its dark backdrop (only if the press also started there).
       modalIds.forEach(mid => {
         const overlay = document.getElementById(mid); let downOnOverlay = false;
@@ -2621,6 +2832,446 @@
       // Redraw canvases once the web font is ready (Thai labels otherwise use a fallback font).
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => refreshViews());
     }
+    /* =========================================================
+       MASTER PLAN & EXECUTIVE DASHBOARD
+       One-page summaries built from the same tasks, values and progress.
+       Extra presentation data lives in state.project.board.
+       ========================================================= */
+    const DEFAULT_BOARD = {
+      eyebrow: "", tags: [], openingDate: "", openingLabel: "", milestones: "", periods: "", notes: "", footer: "",
+      groupMode: "auto", view: "plan",
+      contract: { advancePct: 0, retentionPct: 5, vatPct: 7, area: 0, units: 0, unitLabel: "หน่วย" },
+      packages: {}
+    };
+    const MP_COLORS = ["#5b6b7b", "#a0623f", "#c98a4b", "#c9a15b", "#4f8f78", "#2f6e5c", "#3e77a3", "#284b6e", "#c4643f", "#d98d6c", "#6b5fa3", "#7a8b3d"];
+    const MILE_COLORS = ["#5b6b7b", "#c9a15b", "#3e77a3", "#6b5fa3", "#2f6e5c", "#a0623f"];
+    function getBoard() {
+      const raw = (state.project.board && typeof state.project.board === "object") ? state.project.board : {};
+      const b = Object.assign({}, DEFAULT_BOARD, raw);
+      b.contract = Object.assign({}, DEFAULT_BOARD.contract, raw.contract || {});
+      b.packages = (raw.packages && typeof raw.packages === "object") ? raw.packages : {};
+      b.tags = Array.isArray(raw.tags) ? raw.tags.map(String).filter(Boolean) : [];
+      ["eyebrow", "openingLabel", "milestones", "periods", "notes", "footer"].forEach(k => { b[k] = String(b[k] || ""); });
+      if (!isDateStr(b.openingDate)) b.openingDate = "";
+      ["advancePct", "retentionPct", "vatPct", "area", "units"].forEach(k => { b.contract[k] = Math.max(0, parseFloat(b.contract[k]) || 0); });
+      b.contract.unitLabel = String(b.contract.unitLabel || "หน่วย");
+      state.project.board = b;
+      return b;
+    }
+    // Accepts 2027-04-18, 18/4/2027 or 18/4/2570 (Buddhist year).
+    function parseLooseDate(s) {
+      s = String(s || "").trim();
+      if (isDateStr(s)) return parseDate(s);
+      const m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/);
+      if (!m) return null;
+      let y = +m[3]; if (y < 100) y += y > 50 ? 2500 : 2000; if (y > 2400) y -= 543;
+      const d = new Date(y, +m[2] - 1, +m[1]);
+      return isNaN(d.getTime()) ? null : d;
+    }
+    const splitPipe = line => line.split("|").map(x => x.trim());
+    function boardPeriods(b) {
+      return b.periods.split("\n").map(splitPipe).map(([s, e, label]) => ({ s: parseLooseDate(s), e: parseLooseDate(e), label: label || "" })).filter(p => p.s && p.e && p.e >= p.s);
+    }
+    function boardNotes(b) {
+      return b.notes.split(/\n\s*\n/).map(block => block.split("\n").map(l => l.trim()).filter(Boolean)).filter(lines => lines.length)
+        .map(lines => { const [title, badge] = splitPipe(lines[0]); return { title, badge: badge || "", items: lines.slice(1).map(l => l.replace(/^[-•*]\s*/, "")) }; });
+    }
+    function masterCategories() {
+      const order = []; state.tasks.forEach(t => { if (!order.includes(t.category)) order.push(t.category); });
+      return order;
+    }
+    function categoryAgg(cat) {
+      const ts = state.tasks.filter(t => t.category === cat);
+      let s = null, e = null, w = 0, wp = 0, value = 0, earned = 0;
+      ts.forEach(t => {
+        const ps = parseDate(t.plannedStart), pe = parseDate(t.plannedEnd);
+        if (ps && (!s || ps < s)) s = ps; if (pe && (!e || pe > e)) e = pe;
+        const tw = Number(t.weight) || 0; w += tw; wp += tw * clampPct(t.progress);
+        const v = getTaskValue(t); value += v; earned += v * clampPct(t.progress) / 100;
+      });
+      const progress = w > 0 ? wp / w : (ts.length ? ts.reduce((a, t) => a + clampPct(t.progress), 0) / ts.length : 0);
+      return { tasks: ts, s, e, progress, value, earned, critical: ts.some(t => t.critical) };
+    }
+    function boardMilestones(b, tl) {
+      const list = b.milestones.split("\n").map(splitPipe).map(([d, name, note]) => ({ d: parseLooseDate(d), name: name || "", note: note || "" })).filter(m => m.d);
+      if (list.length) return list.sort((a, c) => a.d - c.d);
+      // Auto: the finish of each work category (at most 5, spread across the project).
+      let cats = masterCategories().map(c => ({ c, a: categoryAgg(c) })).filter(x => x.a.e).sort((x, y) => x.a.e - y.a.e);
+      if (cats.length > 5) { const pick = []; for (let i = 0; i < 5; i++) pick.push(cats[Math.round(i * (cats.length - 1) / 4)]); cats = pick; }
+      return cats.map(x => ({ d: x.a.e, name: `${x.c} แล้วเสร็จ`, note: x.a.progress >= 100 ? "เสร็จแล้ว" : `${x.a.tasks.length} งาน · ทำแล้ว ${x.a.progress.toFixed(0)}%` }));
+    }
+    function monthsBetween(s, e) {
+      const out = []; let y = s.getFullYear(), m = s.getMonth();
+      while ((y < e.getFullYear() || (y === e.getFullYear() && m <= e.getMonth())) && out.length < 240) {
+        out.push({ y, m, start: new Date(y, m, 1), end: new Date(y, m + 1, 0), label: `${MONTHS_TH[m]} ${String(y + 543).slice(-2)}` });
+        m++; if (m > 11) { m = 0; y++; }
+      }
+      return out;
+    }
+    const pct1 = v => `${(Math.round(v * 10) / 10).toFixed(Math.abs(v) >= 10 || Number.isInteger(v) ? 0 : 1)}%`;
+    const fmt0 = new Intl.NumberFormat("th-TH", { maximumFractionDigits: 0 });
+    const fmtM = v => (v / 1e6).toLocaleString("th-TH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    // Planned cumulative % and actual cumulative % at the end of each month.
+    function monthlyProgress(tl, months) {
+      const last = tl.dates.length - 1;
+      return months.map(mo => {
+        const idx = Math.min(last, diffDays(tl.pStart, mo.end));
+        const planned = idx < 0 ? 0 : tl.plannedAt(idx);
+        let actual = null;
+        if (mo.start <= tl.statusDate && tl.actualSeries.length) {
+          const aIdx = Math.min(idx, tl.actualSeries.length - 1);
+          actual = aIdx < 0 ? 0 : tl.actualSeries[aIdx].actualPct;
+        }
+        return { planned, actual };
+      });
+    }
+    // Planned work value (baht, excl. VAT) per month, spreading each task's value evenly over its days.
+    function monthlyValue(months) {
+      const out = months.map(() => 0);
+      state.tasks.forEach(t => {
+        const s = parseDate(t.plannedStart), e = parseDate(t.plannedEnd), v = getTaskValue(t);
+        if (!s || !e || !v) return;
+        const days = Math.max(1, diffDays(s, e) + 1);
+        months.forEach((mo, i) => {
+          const a = s > mo.start ? s : mo.start, z = e < mo.end ? e : mo.end;
+          if (z >= a) out[i] += v * (diffDays(a, z) + 1) / days;
+        });
+      });
+      return out;
+    }
+    function niceCeil(v) { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); for (const k of [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (k * p >= v) return k * p; return 10 * p; }
+    function svgOpen(w, h, label) { return `<svg class="mp-svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="height:auto" role="img" aria-label="${escapeHtml(label)}">`; }
+
+    let masterView = "plan";
+    function setMasterView(v) {
+      masterView = v === "exec" ? "exec" : "plan";
+      const b = getBoard(); if (b.view !== masterView) { b.view = masterView; saveState({ silent: true }); }
+      renderMaster();
+    }
+    function setMasterGroupMode(v) { const b = getBoard(); b.groupMode = v; saveState({ silent: true }); renderMaster(); }
+    function printMasterPlan() { renderMaster(); setTimeout(() => window.print(), 60); }
+    // Shrink the poster so it fits one A3 landscape page (≈1040 px of printable height).
+    function fitMasterForPrint(on) {
+      document.querySelectorAll(".mp-poster").forEach(p => { p.style.zoom = ""; });
+      if (!on || state.activeTab !== "tab-master") return;
+      const p = document.querySelector(".mp-view.on .mp-poster"); if (!p) return;
+      let z = 1;
+      for (let i = 0; i < 4; i++) {
+        const h = p.getBoundingClientRect().height * 1500 / Math.max(1, p.getBoundingClientRect().width);
+        if (h <= 1000) break;
+        z *= 1000 / h; p.style.zoom = z.toFixed(3);
+        renderMaster(); // re-measure so the S-curve matches the wider (zoomed) timeline
+      }
+    }
+    window.addEventListener("beforeprint", () => fitMasterForPrint(true));
+    window.addEventListener("afterprint", () => { fitMasterForPrint(false); if (state.activeTab === "tab-master") renderMaster(); });
+    function renderMaster() {
+      const b = getBoard(); masterView = b.view === "exec" ? "exec" : "plan";
+      document.getElementById("mp-seg-plan").classList.toggle("on", masterView === "plan");
+      document.getElementById("mp-seg-exec").classList.toggle("on", masterView === "exec");
+      document.getElementById("mp-view-plan").classList.toggle("on", masterView === "plan");
+      document.getElementById("mp-view-exec").classList.toggle("on", masterView === "exec");
+      document.getElementById("mp-group-mode").value = b.groupMode;
+      document.getElementById("mp-group-mode").style.display = document.querySelector('label[for="mp-group-mode"]').style.display = masterView === "plan" ? "" : "none";
+      if (masterView === "plan") renderMasterPlan(b); else renderExecDashboard(b);
+    }
+
+    function masterHeaderHtml(b, tl, title, sub) {
+      const opening = parseDate(b.openingDate), end = tl.pEnd;
+      const buffer = opening ? Math.max(0, diffDays(end, opening)) : null;
+      const tiles = [
+        `<div class="mp-tile"><div class="l">ระยะเวลาก่อสร้างสุทธิ</div><div class="v">${tl.totalDays} วัน</div><div class="s">${formatThaiDate(tl.pStart, true)} – ${formatThaiDate(end, true)}</div></div>`,
+        opening ? `<div class="mp-tile"><div class="l">ช่วงเผื่อ (Buffer)</div><div class="v">${buffer} วัน</div><div class="s">${buffer > 0 ? `${formatThaiDate(addDays(end, 1), true)} – ${formatThaiDate(opening, true)}` : "ไม่มีช่วงเผื่อ"}</div></div>`
+          : `<div class="mp-tile"><div class="l">ความก้าวหน้าจริง</div><div class="v">${tl.actualAtStatus.toFixed(1)}%</div><div class="s">แผน ${tl.plannedAtStatus.toFixed(1)}% ณ ${formatThaiDate(tl.statusDate, true)}</div></div>`,
+        `<div class="mp-tile gold"><div class="l">${opening ? "เป้าหมายเปิดใช้งาน" : "กำหนดแล้วเสร็จ"}</div><div class="v">${formatThaiDate(opening || end)}</div><div class="s">${escapeHtml(b.openingLabel || (opening ? "GRAND OPENING" : "COMPLETION"))}</div></div>`
+      ];
+      const chips = b.tags.map((t, i) => `<span class="mp-chip${i === 0 ? " gold" : ""}">${escapeHtml(t)}</span>`).join("");
+      return `<div class="mp-head"><div>
+          <div class="mp-eyebrow">${escapeHtml(b.eyebrow || "CONSTRUCTION MASTER PLAN")}</div>
+          <div class="mp-title">${escapeHtml(title)}</div>
+          ${sub ? `<div class="mp-sub">${sub}</div>` : ""}
+          ${chips ? `<div class="mp-chips" style="margin-top:10px;">${chips}</div>` : ""}
+        </div><div class="mp-tiles">${tiles.join("")}</div></div>`;
+    }
+
+    function renderMasterPlan(b) {
+      const host = document.getElementById("mp-plan-poster");
+      if (!state.tasks.length) { host.innerHTML = `<div class="mp-empty">ยังไม่มีรายการงาน — เพิ่มงานหรือนำเข้า CSV ก่อน แล้วหน้านี้จะสร้างให้อัตโนมัติ</div>`; return; }
+      const tl = getTimeline();
+      const opening = parseDate(b.openingDate);
+      const tStart = new Date(tl.pStart.getFullYear(), tl.pStart.getMonth(), 1);
+      const lastD = opening && opening > tl.pEnd ? opening : tl.pEnd;
+      const tEnd = new Date(lastD.getFullYear(), lastD.getMonth() + 1, 0);
+      const span = diffDays(tStart, tEnd) + 1;
+      const X = d => Math.max(0, Math.min(100, diffDays(tStart, d) / span * 100));
+      const W = (s, e) => Math.max(0.3, (diffDays(s, e) + 1) / span * 100);
+      const months = monthsBetween(tStart, tEnd);
+      const step = months.length > 30 ? 3 : months.length > 18 ? 2 : 1;
+      const cats = masterCategories();
+      const colorOf = c => MP_COLORS[cats.indexOf(c) % MP_COLORS.length];
+      const mode = b.groupMode === "auto" ? (state.tasks.length <= 18 ? "task" : "category") : b.groupMode;
+
+      // rows
+      const rows = [];
+      if (mode === "category") {
+        cats.forEach((c, i) => { const a = categoryAgg(c); if (a.s && a.e) rows.push({ code: `P${i + 1}`, name: c, s: a.s, e: a.e, prog: a.progress, crit: a.critical, color: colorOf(c), side: `${a.tasks.length} งาน` }); });
+      } else {
+        cats.forEach((c, i) => state.tasks.filter(t => t.category === c).forEach((t, j) => {
+          const s = parseDate(t.plannedStart), e = parseDate(t.plannedEnd);
+          if (s && e) rows.push({ code: `P${i + 1}.${j + 1}`, name: t.name, cat: c, s, e, prog: clampPct(t.progress), crit: !!t.critical, color: colorOf(c), side: t.assignedTo || "", id: t.id });
+        }));
+      }
+      const rowHtml = rows.map(r => {
+        const dur = diffDays(r.s, r.e) + 1, x = X(r.s), w = W(r.s, r.e), endX = x + w;
+        const side = [r.prog >= 100 ? "เสร็จแล้ว ✓" : r.prog > 0 ? `ทำแล้ว ${r.prog.toFixed(0)}%` : "", r.side].filter(Boolean).join(" • ");
+        const label = side ? (endX > 78 ? `<span class="mp-blabel" style="right:${100 - x + 0.6}%">${escapeHtml(side)}</span>` : `<span class="mp-blabel" style="left:${endX + 0.6}%">${escapeHtml(side)}</span>`) : "";
+        const tip = `${r.name}\n${formatThaiDate(r.s)} – ${formatThaiDate(r.e)} (${dur} วัน)\nความคืบหน้า ${r.prog.toFixed(1)}%${r.crit ? "\nเส้นทางวิกฤต" : ""}`;
+        return `<div class="mp-row"${r.id ? ` style="cursor:pointer" onclick="openTaskModal(${jsArg(r.id)})"` : ""}>
+          <div class="mp-left"><span class="mp-dot${r.crit ? " crit" : ""}" title="${r.crit ? "เส้นทางวิกฤต" : ""}"></span><span class="mp-code">${escapeHtml(r.code)}</span><span class="mp-name">${escapeHtml(r.name)}</span>
+            <span class="mp-dur"><b>${dur} วัน</b><small>${formatThaiDate(r.s, true)} – ${formatThaiDate(r.e, true)}</small></span></div>
+          <div class="mp-tl"><div class="mp-bar" style="left:${x}%;width:${w}%;--bc:${r.color}" title="${escapeHtml(tip)}"><i style="width:${r.prog}%"></i><span>${dur}</span></div>${label}</div>
+        </div>`;
+      }).join("");
+      const monthHtml = months.map((mo, i) => {
+        const l = X(mo.start), w = (diffDays(mo.start, mo.end) + 1) / span * 100;
+        const isOpen = opening && opening >= mo.start && opening <= mo.end;
+        return `<div class="mp-month${isOpen ? " open" : ""}" style="left:${l}%;width:${w}%">${i % step === 0 || isOpen ? mo.label : ""}</div>`;
+      }).join("");
+
+      // overlay: month grid, shaded periods, milestones, status and opening lines
+      const miles = boardMilestones(b, tl);
+      let ov = months.slice(1).map(mo => `<div class="mp-vline" style="left:${X(mo.start)}%;border-left:1px solid var(--mp-line);"></div>`).join("");
+      ov += boardPeriods(b).map(p => `<div class="mp-period" style="left:${X(p.s)}%;width:${W(p.s, p.e)}%">${p.label ? `<span>${escapeHtml(p.label)}</span>` : ""}</div>`).join("");
+      ov += miles.map((m, i) => `<div class="mp-vline" style="left:${X(m.d)}%;--vc:${MILE_COLORS[i % MILE_COLORS.length]};opacity:.7" title="${escapeHtml(m.name)}"></div>`).join("");
+      if (tl.statusDate >= tStart && tl.statusDate <= tEnd) { const sx = X(tl.statusDate); ov += `<div class="mp-vline status${sx > 80 ? " flip" : ""}" style="left:${sx}%"><span>วันประเมินผล ${formatThaiDate(tl.statusDate, true)}</span></div>`; }
+      if (opening) { const ox = X(opening); ov += `<div class="mp-vline open${ox > 80 ? " flip" : ""}" style="left:${ox}%"><span style="bottom:auto;top:4px;">★ ${escapeHtml(b.openingLabel || "เปิดใช้งาน")} ${formatThaiDate(opening, true)}</span></div>`; }
+
+      const mileHtml = miles.map((m, i) => `<div class="mp-card mp-mile${m.d <= tl.statusDate ? " done" : ""}" style="--mc:${MILE_COLORS[i % MILE_COLORS.length]}"><div class="n">${i + 1}. ${escapeHtml(m.name)}</div><div class="d">${formatThaiDate(m.d)}</div>${m.note ? `<div class="t">${escapeHtml(m.note)}</div>` : ""}</div>`).join("");
+      const notes = boardNotes(b);
+      const notesHtml = notes.length ? `<div class="mp-notes">${notes.map((n, i) => `<div class="mp-card mp-note"><h4>${i + 1}. ${escapeHtml(n.title)}${n.badge ? `<small>${escapeHtml(n.badge)}</small>` : ""}</h4><ul>${n.items.map(it => `<li>${escapeHtml(it)}</li>`).join("")}</ul></div>`).join("")}</div>` : "";
+      const peak = (() => { const mp = monthlyProgress(tl, monthsBetween(tl.pStart, tl.pEnd)); let best = 0, at = 0; mp.forEach((p, i) => { const inc = p.planned - (i ? mp[i - 1].planned : 0); if (inc > best) { best = inc; at = i; } }); return { best, mo: monthsBetween(tl.pStart, tl.pEnd)[at] }; })();
+      const bufferDays = opening ? Math.max(0, diffDays(tl.pEnd, opening)) : 0;
+
+      host.innerHTML = `${masterHeaderHtml(b, tl, state.project.name, `ผู้รับผิดชอบ ${escapeHtml(state.project.lead)} · ${state.tasks.length} รายการงาน · ${cats.length} หมวดงาน`)}
+        ${mileHtml ? `<div class="mp-miles">${mileHtml}</div>` : ""}
+        <div class="mp-card mp-scroll"><div class="mp-plan">
+          <div class="mp-plan-wrap">
+            <div class="mp-row mp-head-row"><div class="mp-left"><span>หมวดงานหลัก (WBS)${mode === "task" ? " — รายการงาน" : ""}</span><span>ระยะเวลา</span></div><div class="mp-tl">${monthHtml}</div></div>
+            <div style="position:relative;padding-bottom:22px">${rowHtml}<div class="mp-overlay">${ov}</div></div>
+          </div>
+          <div class="mp-curve">
+            <div class="mp-curve-txt">
+              <h3>แผนความก้าวหน้าสะสม (Planned S-Curve) & เป้าหมายรายเดือน</h3>
+              <p>${peak.mo && peak.best > 0 ? `ช่วงที่งานเร่งสูงสุดคือ ${peak.mo.label} (+${peak.best.toFixed(1)}% ต่อเดือน) · ` : ""}ความก้าวหน้าจริง ณ ${formatThaiDate(tl.statusDate)} = <b>${tl.actualAtStatus.toFixed(1)}%</b> เทียบแผน ${tl.plannedAtStatus.toFixed(1)}%</p>
+              <div class="mp-legend"><span><i style="--lc:var(--planned-color)"></i>แผนสะสม (%)</span><span><i style="--lc:#f7a400"></i>ทำจริงสะสม (%)</span><span><i class="box" style="--lc:#e2cfa6"></i>แผนรายเดือน (%)</span><span><i class="dot" style="--lc:#d9534f"></i>เส้นทางวิกฤต</span></div>
+              <div class="mp-callout">★ งานก่อสร้าง 100% ภายใน ${formatThaiDate(tl.pEnd)} (${tl.totalDays} วัน)${opening ? ` · ${bufferDays > 0 ? `เหลือช่วงเผื่อ ${bufferDays} วัน` : "ไม่มีช่วงเผื่อ"} ก่อน ${escapeHtml(b.openingLabel || "เปิดใช้งาน")}` : ""}</div>
+            </div>
+            <div id="mp-curve-host"></div>
+          </div>
+        </div></div>
+        ${notesHtml}
+        <div class="mp-foot"><span>${escapeHtml(b.footer)}</span><b>${escapeHtml(state.project.name)} • MASTER SCHEDULE (${formatThaiDate(tl.pStart, true)} – ${formatThaiDate(tEnd, true)})</b></div>`;
+
+      // S-curve aligned with the Gantt timeline above it
+      const curveHost = document.getElementById("mp-curve-host");
+      const w = Math.max(400, Math.round(curveHost.clientWidth || 700)), h = 210, top = 22, bot = 30, ph = h - top - bot;
+      const px = d => diffDays(tStart, d) / span * w, py = v => top + ph * (1 - v / 100);
+      const pm = monthsBetween(tl.pStart, tl.pEnd), mp = monthlyProgress(tl, pm);
+      let s = svgOpen(w, h, "แผนความก้าวหน้าสะสม");
+      [25, 50, 75, 100].forEach(g => { s += `<line x1="0" x2="${w}" y1="${py(g)}" y2="${py(g)}" stroke="var(--mp-line)" stroke-width="1"/><text x="4" y="${py(g) - 3}" font-size="9" fill="var(--text-subtle)">${g}%</text>`; });
+      if (opening && opening > tl.pEnd) s += `<rect x="${px(addDays(tl.pEnd, 1))}" y="${top}" width="${Math.max(0, px(opening) - px(addDays(tl.pEnd, 1)))}" height="${ph}" fill="rgba(47,110,92,.08)"/><text x="${(px(addDays(tl.pEnd, 1)) + px(opening)) / 2}" y="${top + 16}" text-anchor="middle" font-size="10" fill="#2f6e5c" font-weight="600">ช่วงเผื่อ ${bufferDays} วัน</text>`;
+      const labelEvery = pm.length > 14 ? Math.ceil(pm.length / 10) : 1;
+      pm.forEach((mo, i) => {
+        const inc = mp[i].planned - (i ? mp[i - 1].planned : 0);
+        const a = mo.start < tl.pStart ? tl.pStart : mo.start, z = mo.end > tl.pEnd ? tl.pEnd : mo.end;
+        const cx = (px(a) + px(addDays(z, 1))) / 2, bw = Math.max(4, Math.min(34, (px(addDays(z, 1)) - px(a)) * 0.45));
+        s += `<rect x="${cx - bw / 2}" y="${py(inc)}" width="${bw}" height="${Math.max(0, py(0) - py(inc))}" rx="2" fill="#e2cfa6"><title>${mo.label}: แผนรายเดือน +${inc.toFixed(1)}%</title></rect>`;
+        if (i % labelEvery === 0 || i === pm.length - 1) s += `<text x="${cx}" y="${h - 10}" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">+${inc.toFixed(inc >= 10 ? 0 : 1)}%</text>`;
+      });
+      s += `<line x1="0" x2="${w}" y1="${py(0)}" y2="${py(0)}" stroke="var(--border-strong)"/>`;
+      const pPts = [[px(tl.pStart), py(0)]].concat(pm.map((mo, i) => [px(addDays(mo.end > tl.pEnd ? tl.pEnd : mo.end, 1)), py(mp[i].planned)]));
+      s += `<polyline points="${pPts.map(p => p.join(",")).join(" ")}" fill="none" stroke="var(--planned-color)" stroke-width="2.2" stroke-linejoin="round"/>`;
+      if (opening && opening > tl.pEnd) s += `<line x1="${pPts[pPts.length - 1][0]}" x2="${px(opening)}" y1="${py(100)}" y2="${py(100)}" stroke="#2f6e5c" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+      let lastLabel = -99;
+      pPts.slice(1).forEach((p, i) => {
+        const v = mp[i].planned;
+        s += `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--bg-card)" stroke="var(--planned-color)" stroke-width="2"><title>${pm[i].label}: แผนสะสม ${v.toFixed(1)}%</title></circle>`;
+        if ((i % labelEvery === 0 || i === pm.length - 1) && v - lastLabel >= 3) { s += `<text x="${p[0]}" y="${p[1] - 8}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-main)">${pct1(v)}</text>`; lastLabel = v; }
+      });
+      // actual curve (sampled at month ends up to the status date)
+      const aPts = [[px(tl.pStart), py(0)]];
+      pm.forEach((mo, i) => { if (mp[i].actual !== null && mo.end < tl.statusDate) aPts.push([px(addDays(mo.end, 1)), py(mp[i].actual)]); });
+      if (tl.statusDate >= tl.pStart) aPts.push([px(addDays(tl.statusDate > tl.pEnd ? tl.pEnd : tl.statusDate, 1)), py(tl.actualAtStatus)]);
+      if (aPts.length > 1) {
+        s += `<polyline points="${aPts.map(p => p.join(",")).join(" ")}" fill="none" stroke="#f7a400" stroke-width="2.2" stroke-linejoin="round"/>`;
+        const lp = aPts[aPts.length - 1];
+        s += `<circle cx="${lp[0]}" cy="${lp[1]}" r="5" fill="#f7a400" stroke="var(--bg-card)" stroke-width="2"><title>ทำจริง ${tl.actualAtStatus.toFixed(1)}% ณ ${formatThaiDate(tl.statusDate)}</title></circle>`;
+        s += `<text x="${lp[0] + 8}" y="${lp[1] + 14}" font-size="10" font-weight="700" fill="#b87a00">จริง ${pct1(tl.actualAtStatus)}</text>`;
+      }
+      if (tl.statusDate >= tStart && tl.statusDate <= tEnd) s += `<line x1="${px(tl.statusDate)}" x2="${px(tl.statusDate)}" y1="${top}" y2="${py(0)}" stroke="#d9534f" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+      curveHost.innerHTML = s + "</svg>";
+    }
+
+    /* ---------- Executive dashboard ---------- */
+    function setContract(key, val) {
+      const b = getBoard();
+      if (key === "unitLabel") b.contract.unitLabel = String(val || "หน่วย");
+      else if (key === "openingDate") b.openingDate = isDateStr(val) ? val : "";
+      else b.contract[key] = Math.max(0, parseFloat(val) || 0);
+      saveState(); renderMaster();
+    }
+    function setPackageInst(cat, key, val) {
+      const b = getBoard(); const p = b.packages[cat] = Object.assign({ paid: 0, total: 0 }, b.packages[cat] || {});
+      p[key] = Math.max(0, parseInt(val, 10) || 0); if (p.paid > p.total && key === "total") p.paid = p.total;
+      saveState(); renderMaster();
+    }
+    function renderExecDashboard(b) {
+      const host = document.getElementById("mp-exec-poster");
+      if (!state.tasks.length) { host.innerHTML = `<div class="mp-empty">ยังไม่มีรายการงาน</div>`; return; }
+      const tl = getTimeline(), c = b.contract, vat = c.vatPct / 100;
+      const cats = masterCategories(), pk = cats.map((cat, i) => Object.assign({ cat, code: `PKG-${i + 1}`, color: MP_COLORS[i % MP_COLORS.length] }, categoryAgg(cat)));
+      const budget = pk.reduce((a, p) => a + p.value, 0), earned = pk.reduce((a, p) => a + p.earned, 0);
+      const opening = parseDate(b.openingDate);
+      const noBudget = budget <= 0;
+      const kpi = (l, v, s) => `<div class="mp-card ex-kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+      const kpis = [
+        kpi("งบประมาณโครงการรวม (Excl. VAT)", noBudget ? "—" : `${fmt0.format(budget)} บาท`, noBudget ? "กรอกมูลค่าโครงการในตั้งค่า หรือมูลค่างานแต่ละรายการ" : `รวม VAT ${c.vatPct}% = ${fmtM(budget * (1 + vat))} ลบ.`),
+        kpi("ต้นทุนต่อพื้นที่ / ต่อหน่วย", c.area > 0 && !noBudget ? `${fmt0.format(budget / c.area)} บ./ตร.ม.` : "—", c.units > 0 && !noBudget ? `เฉลี่ย ${fmt0.format(budget / c.units)} บาท/${escapeHtml(c.unitLabel)} (${fmt0.format(c.units)} ${escapeHtml(c.unitLabel)})` : "กรอกพื้นที่ / จำนวนหน่วยในตารางด้านล่าง"),
+        kpi("ความก้าวหน้าก่อสร้างจริง (Actual %)", `${tl.actualAtStatus.toFixed(1)}%`, `แผน ${tl.plannedAtStatus.toFixed(1)}% · Earned Value ${fmtM(earned)} ลบ. ณ ${formatThaiDate(tl.statusDate, true)}`),
+        kpi("ระยะเวลาก่อสร้าง & เปิดใช้งาน", `${tl.totalDays} วัน`, opening ? `${escapeHtml(b.openingLabel || "เปิดใช้งาน")} ${formatThaiDate(opening)} (Buffer ${Math.max(0, diffDays(tl.pEnd, opening))} วัน)` : `แล้วเสร็จ ${formatThaiDate(tl.pEnd)}`)
+      ].join("");
+      const inp = (key, val, step = "0.1") => `<input type="number" min="0" step="${step}" value="${val || ""}" onchange="setContract('${key}', this.value)">`;
+      const params = `<div class="mp-card ex-tablewrap"><table class="ex-table">
+        <tr><th colspan="3">เงื่อนไขสัญญาและข้อมูลโครงการ <span style="font-weight:400;color:#c9a15b">[แก้ช่องสีครีม]</span></th></tr>
+        <tr><td>เงินจ่ายล่วงหน้า (Advance)</td><td class="num">${inp("advancePct", c.advancePct)}</td><td class="unit">% สัญญา</td></tr>
+        <tr><td>หักเงินประกันผลงาน (Retention)</td><td class="num">${inp("retentionPct", c.retentionPct)}</td><td class="unit">% งวดงาน</td></tr>
+        <tr><td>ภาษีมูลค่าเพิ่ม (VAT)</td><td class="num">${inp("vatPct", c.vatPct)}</td><td class="unit">% ภาษี</td></tr>
+        <tr><td>พื้นที่ก่อสร้างรวม (GFA)</td><td class="num">${inp("area", c.area, "1")}</td><td class="unit">ตร.ม.</td></tr>
+        <tr><td>จำนวนหน่วย</td><td class="num">${inp("units", c.units, "1")}</td><td class="unit"><input type="text" value="${escapeHtml(c.unitLabel)}" style="width:64px;text-align:left" onchange="setContract('unitLabel', this.value)" aria-label="หน่วยนับ"></td></tr>
+        <tr><td><b>วันเริ่มก่อสร้าง</b></td><td class="num" colspan="2">${formatThaiDate(tl.pStart)}</td></tr>
+        <tr><td><b>วันแล้วเสร็จ 100%</b></td><td class="num" colspan="2">${formatThaiDate(tl.pEnd)} <span class="unit">${tl.totalDays} วัน</span></td></tr>
+        <tr><td><b>วันเปิดใช้งานจริง</b></td><td class="num" colspan="2"><input type="date" value="${b.openingDate}" onchange="setContract('openingDate', this.value)"></td></tr>
+      </table></div>`;
+      const pkRows = pk.map(p => {
+        const inst = Object.assign({ paid: 0, total: 0 }, b.packages[p.cat] || {});
+        const prog = p.value > 0 ? p.earned / p.value * 100 : p.progress;
+        return `<tr><td><span class="mp-dot" style="display:inline-block;background:${p.color};margin-right:6px"></span><b>${p.code}:</b> ${escapeHtml(p.cat)}</td>
+          <td class="num">${fmt0.format(p.value)}</td><td class="num">${budget > 0 ? (p.value / budget * 100).toFixed(1) : "0.0"}%</td>
+          <td class="num">${fmt0.format(p.earned)}</td><td class="num">${prog.toFixed(1)}%</td><td class="num">${fmt0.format(p.value * (1 + vat))}</td>
+          <td class="num"><span class="inst"><input type="number" min="0" value="${inst.paid}" onchange="setPackageInst(${jsArg(p.cat)}, 'paid', this.value)" aria-label="งวดที่จ่ายแล้ว">/<input type="number" min="0" value="${inst.total}" onchange="setPackageInst(${jsArg(p.cat)}, 'total', this.value)" aria-label="จำนวนงวดทั้งหมด"> งวด</span></td></tr>`;
+      }).join("");
+      const totalProg = budget > 0 ? earned / budget * 100 : tl.actualAtStatus;
+      const pkTable = `<div class="mp-card"><div class="ex-tablewrap"><table class="ex-table">
+        <tr><th>แพ็กเกจงาน (${pk.length} หมวด)</th><th class="num">งบประมาณ (บาท)</th><th class="num">สัดส่วน</th><th class="num">มูลค่างานทำได้จริง</th><th class="num">% ก้าวหน้า</th><th class="num">ยอดรวม VAT</th><th class="num">สถานะงวดจ่าย</th></tr>
+        ${pkRows}
+        <tr class="tot"><td>รวมทุกแพ็กเกจ (Grand Total)</td><td class="num">${fmt0.format(budget)}</td><td class="num">100.0%</td><td class="num">${fmt0.format(earned)}</td><td class="num">${totalProg.toFixed(1)}%</td><td class="num">${fmt0.format(budget * (1 + vat))}</td><td></td></tr>
+      </table></div>
+      <div class="ex-note">ยอดเบิกจ่ายรวม VAT ${fmt0.format(budget * (1 + vat))} บาท${c.retentionPct > 0 ? ` · หักประกันผลงาน ${c.retentionPct}% = ${fmt0.format(budget * c.retentionPct / 100)} บาท (คืนหลังครบระยะประกัน)` : ""}${c.advancePct > 0 ? ` · เงินล่วงหน้า ${c.advancePct}% = ${fmt0.format(budget * c.advancePct / 100 * (1 + vat))} บาท` : ""}</div></div>`;
+
+      const months = monthsBetween(tl.pStart, tl.pEnd);
+      host.innerHTML = `${masterHeaderHtml(b, tl, `EXECUTIVE DASHBOARD — ${state.project.name}`, `ผู้รับผิดชอบ ${escapeHtml(state.project.lead)} · ข้อมูล ณ ${formatThaiDate(tl.statusDate)}`)}
+        <div class="ex-kpis">${kpis}</div>
+        <div class="ex-grid">${params}${pkTable}</div>
+        <div class="ex-charts">
+          <div class="mp-card ex-chart"><h3>ความก้าวหน้ารายเดือน & S-Curve สะสม (%)</h3><div id="ex-ch-scurve"></div>
+            <div class="mp-legend"><span><i class="box" style="--lc:#e2cfa6"></i>แผนรายเดือน (%)</span><span><i style="--lc:var(--planned-color)"></i>แผนสะสม (%)</span><span><i style="--lc:#f7a400"></i>ทำจริงสะสม (%)</span></div></div>
+          <div class="mp-card ex-chart"><h3>กระแสเงินสดจ่าย (ล้านบาท รวม VAT)</h3><div id="ex-ch-cash"></div></div>
+          <div class="mp-card ex-chart wide"><h3>สัดส่วนงบประมาณแยกตามแพ็กเกจ (บาท • Excl. VAT)</h3><div id="ex-ch-pkg"></div></div>
+        </div>
+        <div class="mp-foot"><span>${escapeHtml(b.footer)}</span><b>${escapeHtml(state.project.name)} • EXECUTIVE DASHBOARD</b></div>`;
+
+      const mp = monthlyProgress(tl, months);
+      const xAxis = (w, l, r, n) => i => l + (w - l - r) * (i + 0.5) / n;
+      let lblEvery = () => 1;
+      // 1) S-curve
+      {
+        const hostEl = document.getElementById("ex-ch-scurve");
+        const w = Math.max(280, Math.round(hostEl.clientWidth || 600)), h = 270, L = 40, R = 10, T = 14, B = 44, ph = h - T - B, n = months.length, X = xAxis(w, L, R, n), Y = v => T + ph * (1 - v / 100);
+        lblEvery = n => Math.max(1, Math.ceil(n * 46 / (w - L - R)));
+        let s = svgOpen(w, h, "S-Curve รายเดือน");
+        [0, 20, 40, 60, 80, 100].forEach(g => { s += `<line x1="${L}" x2="${w - R}" y1="${Y(g)}" y2="${Y(g)}" stroke="var(--mp-line)"/><text x="${L - 6}" y="${Y(g) + 3}" text-anchor="end" font-size="10" fill="var(--text-muted)">${g}%</text>`; });
+        const bw = Math.max(4, Math.min(28, (w - L - R) / n * 0.5));
+        months.forEach((mo, i) => {
+          const inc = mp[i].planned - (i ? mp[i - 1].planned : 0);
+          s += `<rect x="${X(i) - bw / 2}" y="${Y(inc)}" width="${bw}" height="${Math.max(0, Y(0) - Y(inc))}" rx="2" fill="#e2cfa6"><title>${mo.label}: แผนรายเดือน +${inc.toFixed(1)}%</title></rect>`;
+          if (i % lblEvery(n) === 0) s += `<text x="${X(i)}" y="${h - 22}" text-anchor="middle" font-size="10" fill="var(--text-muted)">${mo.label}</text>`;
+        });
+        s += `<polyline points="${months.map((_, i) => `${X(i)},${Y(mp[i].planned)}`).join(" ")}" fill="none" stroke="var(--planned-color)" stroke-width="2"/>`;
+        months.forEach((mo, i) => { s += `<circle cx="${X(i)}" cy="${Y(mp[i].planned)}" r="3.5" fill="var(--planned-color)"><title>${mo.label}: แผนสะสม ${mp[i].planned.toFixed(1)}%</title></circle>`; });
+        const act = months.map((mo, i) => mp[i].actual === null ? null : [X(i), Y(mo.end > tl.statusDate ? tl.actualAtStatus : mp[i].actual), mo, mo.end > tl.statusDate ? tl.actualAtStatus : mp[i].actual]).filter(Boolean);
+        if (act.length) {
+          s += `<polyline points="${act.map(p => `${p[0]},${p[1]}`).join(" ")}" fill="none" stroke="#f7a400" stroke-width="2"/>`;
+          act.forEach(p => { s += `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#f7a400" stroke="var(--bg-card)" stroke-width="1.5"><title>${p[2].label}: ทำจริงสะสม ${p[3].toFixed(1)}%</title></circle>`; });
+        }
+        s += `<text x="${(L + w - R) / 2}" y="${h - 1}" text-anchor="middle" font-size="10" fill="var(--text-muted)">เดือน (${months[0].label} – ${months[n - 1].label})</text>`;
+        hostEl.innerHTML = s + "</svg>";
+      }
+      // 2) Cash flow: monthly bars and cumulative line as two charts sharing the month axis
+      {
+        const hostEl = document.getElementById("ex-ch-cash");
+        if (noBudget) { hostEl.innerHTML = `<div class="mp-empty" style="padding:60px 10px">กรอกมูลค่าโครงการเพื่อดูกระแสเงินสด</div>`; }
+        else {
+          const work = monthlyValue(months), adv = c.advancePct / 100, ret = c.retentionPct / 100;
+          const pay = work.map((v, i) => (v * (1 - adv - ret) + (i === 0 ? budget * adv : 0)) * (1 + vat));
+          const cum = []; pay.reduce((a, v, i) => (cum[i] = a + v), 0);
+          const w = Math.max(280, Math.round(hostEl.clientWidth || 600)), L = 44, R = 10, n = months.length, X = xAxis(w, L, R, n);
+          lblEvery = k => Math.max(1, Math.ceil(k * 46 / (w - L - R)));
+          const mini = (vals, h, kind, label, color) => {
+            const T = 16, B = kind === "bar" ? 8 : 30, ph = h - T - B, max = niceCeil(Math.max(...vals) / 1e6), Y = v => T + ph * (1 - (v / 1e6) / max);
+            let s = svgOpen(w, h, label);
+            s += `<text x="${L}" y="11" font-size="10.5" font-weight="600" fill="var(--text-main)">${label}</text>`;
+            [0, 0.5, 1].forEach(f => { s += `<line x1="${L}" x2="${w - R}" y1="${Y(max * f * 1e6)}" y2="${Y(max * f * 1e6)}" stroke="var(--mp-line)"/><text x="${L - 6}" y="${Y(max * f * 1e6) + 3}" text-anchor="end" font-size="10" fill="var(--text-muted)">${(max * f).toFixed(max * f >= 10 ? 0 : 1)}</text>`; });
+            const bw = Math.max(4, Math.min(28, (w - L - R) / n * 0.55));
+            if (kind === "bar") vals.forEach((v, i) => { s += `<rect x="${X(i) - bw / 2}" y="${Y(v)}" width="${bw}" height="${Math.max(0, Y(0) - Y(v))}" rx="2" fill="${color}"><title>${months[i].label}: จ่าย ${fmtM(v)} ลบ.</title></rect>`; });
+            else {
+              s += `<polyline points="${vals.map((v, i) => `${X(i)},${Y(v)}`).join(" ")}" fill="none" stroke="${color}" stroke-width="2"/>`;
+              vals.forEach((v, i) => { s += `<circle cx="${X(i)}" cy="${Y(v)}" r="3.5" fill="${color}"><title>${months[i].label}: สะสม ${fmtM(v)} ลบ.</title></circle>`; });
+              const lv = vals[vals.length - 1]; s += `<text x="${X(n - 1) - 6}" y="${Y(lv) - 8}" text-anchor="end" font-size="10" font-weight="700" fill="var(--text-main)">${fmtM(lv)} ลบ.</text>`;
+              months.forEach((mo, i) => { if (i % lblEvery(n) === 0) s += `<text x="${X(i)}" y="${h - 12}" text-anchor="middle" font-size="10" fill="var(--text-muted)">${mo.label}</text>`; });
+            }
+            return s + "</svg>";
+          };
+          hostEl.innerHTML = mini(pay, 130, "bar", "จ่ายรายเดือน (ลบ.)", "#2f6e5c") + mini(cum, 150, "line", "จ่ายสะสม (ลบ.)", "#a0623f")
+            + `<div class="ex-cash-cap">คำนวณจากมูลค่างานตามแผนรายเดือน${adv > 0 ? ` + เงินล่วงหน้า ${c.advancePct}% ในเดือนแรก (หักคืนตามงวด)` : ""}${ret > 0 ? ` · หักประกันผลงาน ${c.retentionPct}%` : ""} · รวม VAT ${c.vatPct}%</div>`;
+        }
+      }
+      // 3) Budget by package (horizontal bars, sorted as listed)
+      {
+        const hostEl = document.getElementById("ex-ch-pkg");
+        if (noBudget) { hostEl.innerHTML = `<div class="mp-empty">กรอกมูลค่าโครงการเพื่อดูสัดส่วนงบประมาณ</div>`; }
+        else {
+          const w = Math.max(280, Math.round(hostEl.clientWidth || 800)), L = Math.min(260, w * 0.38), R = w < 600 ? 74 : 110, rowH = 30, h = pk.length * rowH + 24;
+          const max = niceCeil(Math.max(...pk.map(p => p.value))), Xv = v => L + (w - L - R) * v / max;
+          let s = svgOpen(w, h, "งบประมาณแยกตามแพ็กเกจ");
+          (w < 600 ? [0, 0.5, 1] : [0, 0.25, 0.5, 0.75, 1]).forEach(f => { s += `<line x1="${Xv(max * f)}" x2="${Xv(max * f)}" y1="0" y2="${h - 18}" stroke="var(--mp-line)"/><text x="${Xv(max * f)}" y="${h - 4}" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">${fmtM(max * f)}</text>`; });
+          pk.forEach((p, i) => {
+            const y = i * rowH + 6, name = `${p.code}: ${p.cat}`, short = name.length > 34 ? name.slice(0, 33) + "…" : name;
+            s += `<text x="${L - 8}" y="${y + 13}" text-anchor="end" font-size="10.5" fill="var(--text-main)"><title>${escapeHtml(name)}</title>${escapeHtml(short)}</text>`;
+            s += `<rect x="${L}" y="${y + 2}" width="${Math.max(1, Xv(p.value) - L)}" height="16" rx="3" fill="#3e77a3"><title>${escapeHtml(name)}: ${fmt0.format(p.value)} บาท</title></rect>`;
+            s += `<rect x="${L}" y="${y + 14}" width="${Math.max(0, Xv(p.earned) - L)}" height="4" fill="#f7a400"><title>ทำได้จริง ${fmt0.format(p.earned)} บาท</title></rect>`;
+            s += `<text x="${Xv(p.value) + 6}" y="${y + 14}" font-size="10" fill="var(--text-muted)">${fmtM(p.value)} ลบ.${w < 600 ? "" : ` (${(p.value / budget * 100).toFixed(1)}%)`}</text>`;
+          });
+          hostEl.innerHTML = s + `</svg><div class="mp-legend" style="justify-content:center"><span><i class="box" style="--lc:#3e77a3"></i>งบประมาณ (ล้านบาท)</span><span><i style="--lc:#f7a400"></i>มูลค่างานทำได้จริง</span></div>`;
+        }
+      }
+    }
+
+    /* ---------- settings modal for the two pages ---------- */
+    function openBoardModal() {
+      const b = getBoard(), set = (id, v) => { document.getElementById(id).value = v; };
+      set("bd-eyebrow", b.eyebrow); set("bd-tags", b.tags.join(", ")); set("bd-opening", b.openingDate); set("bd-opening-label", b.openingLabel);
+      set("bd-milestones", b.milestones); set("bd-periods", b.periods); set("bd-notes", b.notes); set("bd-footer", b.footer);
+      document.getElementById("board-modal").classList.add("open");
+    }
+    function closeBoardModal() { document.getElementById("board-modal").classList.remove("open"); }
+    function saveBoardModal() {
+      const b = getBoard(), v = id => document.getElementById(id).value;
+      b.eyebrow = v("bd-eyebrow").trim(); b.tags = v("bd-tags").split(",").map(s => s.trim()).filter(Boolean);
+      b.openingDate = isDateStr(v("bd-opening")) ? v("bd-opening") : ""; b.openingLabel = v("bd-opening-label").trim();
+      b.milestones = v("bd-milestones").trim(); b.periods = v("bd-periods").trim(); b.notes = v("bd-notes").trim(); b.footer = v("bd-footer").trim();
+      saveState(); closeBoardModal(); renderMaster(); showToast("บันทึกข้อมูลหน้า Master Plan แล้ว");
+    }
+
     function initApp() {
       let theme = "light"; try { theme = localStorage.getItem(THEME_KEY) || "light"; } catch (e) { /* ignore */ }
       document.body.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
